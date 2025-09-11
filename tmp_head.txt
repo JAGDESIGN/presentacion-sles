@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe Técnico SLES 28%</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+
+        :root {
+            --primary-color: #0d47a1;
+            --secondary-color: #1976d2;
+            --accent-color: #42a5f5;
+            --text-color: #212121;
+            --bg-color: #f5f7fa;
+            --header-grad: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --nav-bg: rgba(255, 255, 255, 0.8);
+            --main-bg: rgba(255, 255, 255, 0.95);
+            --shadow-color: rgba(31, 38, 135, 0.37);
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            background-image: linear-gradient(to top, #cfd9df 0%, #e2ebf0 100%);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: var(--header-grad);
+            color: #ffffff;
+            padding: 2rem 3rem;
+            text-align: center;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+
+        header p {
+            margin: 0.5rem 0 0;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: var(--nav-bg);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #ddd;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover, nav a:focus {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        main {
+            padding: 2.5rem;
+            max-width: 1200px;
+            margin: 30px auto;
+            background-color: var(--main-bg);
+            box-shadow: 0 8px 32px 0 var(--shadow-color);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        section {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 2em;
+            color: var(--primary-color);
+            padding-bottom: 0.75rem;
+            margin-top: 0;
+            border-bottom: 3px solid;
+            border-image: linear-gradient(to right, var(--secondary-color), var(--accent-color)) 1;
+        }
+
+        h3 {
+            font-size: 1.6em;
+            color: var(--secondary-color);
+            margin-top: 2rem;
+        }
+        
+        h4 {
+            font-size: 1.3em;
+            color: #333;
+            font-style: italic;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            border-bottom: 1px solid #ddd;
+            padding: 15px;
+            text-align: left;
+            vertical-align: top;
+        }
+        
+        td {
+            border-left: 1px solid #ddd;
+        }
+        td:first-child {
+            border-left: none;
+        }
+
+        th {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tbody tr:hover {
+            background-color: #e9ecef;
+        }
+
+        caption {
+            caption-side: bottom;
+            text-align: left;
+            font-size: 0.9em;
+            color: #555;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        code, pre {
+            background-color: #2d2d2d;
+            color: #f0f0f0;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 3px 6px;
+            font-size: 0.95em;
+        }
+
+        pre {
+            padding: 1.5rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+       .alert {
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 6px solid;
+            border-radius: 8px;
+            background-color: rgba(248, 248, 248, 0.8);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+       .alert-warning {
+            border-color: #ffc107;
+            background-color: rgba(255, 193, 7, 0.1);
+        }
+
+       .alert-danger {
+            border-color: #dc3545;
+            background-color: rgba(220, 53, 69, 0.1);
+        }
+
+       .alert-info {
+            border-color: #17a2b8;
+            background-color: rgba(23, 162, 184, 0.1);
+        }
+        
+       .alert strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1em;
+        }
+
+       .ratingA { color: #28a745; font-weight: bold; }
+       .ratingB { color: #17a2b8; font-weight: bold; }
+       .ratingC { color: #ffc107; font-weight: bold; }
+       .ratingD { color: #dc3545; font-weight: bold; }
+
+       .source {
+            font-size: 0.8em;
+            color: #777;
+            display: block;
+            margin-top: 5px;
+        }
+
+        details {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            background-color: #fff;
+            transition: all 0.3s ease;
+        }
+        

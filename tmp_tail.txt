@@ -1,0 +1,978 @@
+        details[open] {
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        summary {
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            cursor: pointer;
+            position: relative;
+            padding-left: 2.5rem;
+        }
+        
+        summary::before {
+            content: '▶';
+            position: absolute;
+            left: 1rem;
+            transition: transform 0.2s ease-in-out;
+        }
+        
+        details[open] > summary::before {
+            transform: rotate(90deg);
+        }
+
+        details > div {
+            padding: 1.5rem;
+            border-top: 1px solid #ddd;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem;
+            background-color: #e2ebf0;
+            border-top: 1px solid #ddd;
+            font-size: 0.9em;
+        }
+
+        footer ul {
+            list-style: none;
+            padding: 0;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        footer li {
+            margin-bottom: 0.75rem;
+        }
+        
+        ul, ol {
+            padding-left: 20px;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Informe Técnico de Ingeniería: Compatibilidad de Materiales y Diseño de Sistemas de Bombeo para Lauril Éter Sulfato de Sodio (SLES) al 28%</h1>
+        <p>Documento para Especificación en Ingeniería de Detalle</p>
+        <p>Versión: 1.0 | Fecha: 24 de mayo de 2024</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#resumen">1. Resumen Ejecutivo</a></li>
+            <li><a href="#supuestos">2. Supuestos y Límites</a></li>
+            <li><a href="#seguridad">3. Seguridad del Proceso</a></li>
+            <li><a href="#propiedades">4. Propiedades Fisicoquímicas</a></li>
+            <li><a href="#compatibilidad">5. Compatibilidad de Materiales</a></li>
+            <li><a href="#instrumentacion">6. Instrumentación</a></li>
+            <li><a href="#bombas">7. Selección de Bombas</a></li>
+            <li><a href="#diseno">8. Diseño de Tuberías</a></li>
+            <li><a href="#fallas">9. Análisis de Fallas</a></li>
+            <li><a href="#operacion">10. Operación y Mantenimiento</a></li>
+            <li><a href="#normas">11. Marco Normativo</a></li>
+            <li><a href="#referencias">12. Referencias</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="resumen">
+            <h2>1.0 Resumen Ejecutivo</h2>
+            <p>Este informe técnico establece las directrices de ingeniería para el diseño de un sistema de bombeo y tuberías destinado al manejo de una solución acuosa de Lauril Éter Sulfato de Sodio al 28% p/p (SLES 28%). El SLES 28% es un surfactante aniónico con propiedades fisicoquímicas complejas, incluyendo alta viscosidad, comportamiento no newtoniano, sensibilidad al cizallamiento y una marcada tendencia a la formación de espuma. Estas características exigen una selección rigurosa de materiales y equipos para garantizar la integridad del producto, la seguridad operativa y la fiabilidad del sistema.</p>
+            <p>Las recomendaciones clave se centran en la selección de materiales con alta resistencia química. Para tuberías y componentes metálicos, se especifica el uso de acero inoxidable austenítico, preferentemente grado 316L, para mitigar el riesgo de corrosión por picaduras inducida por cloruros, una impureza común en el SLES comercial. Para aplicaciones plásticas, se recomiendan termoplásticos de alta ingeniería como PVDF y PP, con la advertencia crítica de diseñar los soportes para minimizar la tensión mecánica y prevenir el fallo por Agrietamiento por Corrosión Bajo Tensión Ambiental (ESC), un modo de falla significativo para poliolefinas en servicio de surfactantes. En cuanto a elastómeros, los materiales de elección para sellos y empaquetaduras son PTFE, FFKM y EPDM, debido a su probada resistencia a la degradación química.</p>
+            <p>La selección de la tecnología de bombeo es un factor crítico. Se recomienda de forma prioritaria el uso de bombas de desplazamiento positivo de bajo cizallamiento, tales como bombas de lóbulo rotativo o de cavidad progresiva (PCP). Estas tecnologías son capaces de manejar fluidos de alta viscosidad minimizando la aireación, la formación de espuma y la degradación del producto. El uso de bombas centrífugas se desaconseja enérgicamente debido a su alto cizallamiento, que exacerba la formación de espuma y cuyo rendimiento se ve drásticamente reducido por la viscosidad del fluido.</p>
+            <p>Finalmente, el diseño integral del sistema debe incorporar características para controlar la espuma, como líneas de llenado sumergidas y venteos adecuados. La instrumentación debe seleccionarse para contrarrestar los efectos de recubrimiento y espuma; se recomiendan caudalímetros magnéticos con electrodos resistentes al recubrimiento y medidores de nivel por radar de 80 GHz con algoritmos de detección de espuma.</p>
+        </section>
+
+        <section id="supuestos">
+            <h2>2.0 Supuestos de Diseño y Límites de Validez</h2>
+            <p>Las recomendaciones contenidas en este informe se basan en un conjunto definido de supuestos de diseño y condiciones de operación. La desviación de estos parámetros puede requerir una reevaluación de las especificaciones de materiales y equipos. La validez de este documento está sujeta a los siguientes límites:</p>
+            
+            <h3>2.1 Composición del Fluido</h3>
+            <ul>
+                <li><strong>Concentración de SLES:</strong> Se asume una solución acuosa de Lauril Éter Sulfato de Sodio con una concentración de materia activa del 28% ± 1% en peso.[1, 2]</li>
+                <li><strong>Impurezas:</strong> Se considera la presencia de impurezas típicas de grado comercial, incluyendo cloruro de sodio ($NaCl$) en concentraciones de hasta 0.5% [3, 4] y materia no sulfatada (NDOM) de hasta 1.5%.[3, 4] Es fundamental reconocer que concentraciones de cloruro superiores a 200 ppm pueden aumentar significativamente el riesgo de corrosión por picaduras en aceros inoxidables, especialmente en el grado 304, a temperaturas moderadas.[5]</li>
+                <li><strong>Ausencia de Abrasivos:</strong> Se asume que la solución de SLES está libre de partículas sólidas abrasivas. La presencia de abrasivos requeriría una revisión de la selección de la bomba (favoreciendo tecnologías como la de cavidad progresiva o peristáltica) y la especificación de materiales de alta dureza para los componentes de desgaste, como las caras de los sellos mecánicos (p. ej., carburo de tungsteno).</li>
+            </ul>
+
+            <h3>2.2 Condiciones de Operación</h3>
+            <ul>
+                <li><strong>Temperatura:</strong> El análisis se centra en una temperatura de operación de 25 °C, con consideraciones para el rango de 10 °C a 40 °C. Las propiedades del fluido, especialmente la viscosidad, y la compatibilidad de los materiales, en particular los termoplásticos y elastómeros, pueden variar sustancialmente fuera de este rango. A temperaturas inferiores a 15 °C, el SLES 28% puede presentar turbidez o gelificación, lo que requiere medidas de almacenamiento y trazado térmico.[6, 7]</li>
+                <li><strong>Presión:</strong> Las presiones del sistema se asumen dentro de los límites de diseño estándar para tuberías de proceso según ASME B31.3.</li>
+            </ul>
+
+            <h3>2.3 Propiedades Reológicas del Fluido</h3>
+            <div class="alert alert-warning">
+                <strong>Advertencia Crítica: Comportamiento No Newtoniano</strong>
+                <p>Se asume que la solución de SLES 28% es un fluido <strong>no newtoniano</strong>, específicamente de tipo <strong>pseudoplástico (shear-thinning)</strong>. Esto significa que su viscosidad aparente disminuye a medida que aumenta la velocidad de cizallamiento. Los valores de viscosidad reportados en las fichas técnicas de los fabricantes (p. ej., rangos amplios como 1,000 – 100,000 cP [1]) no representan una propiedad intrínseca, sino una medición puntual bajo condiciones de cizalla no especificadas. Por lo tanto, el uso de un valor de viscosidad único para cálculos de ingeniería, como la pérdida de carga (ecuación de Darcy-Weisbach), es técnicamente incorrecto y puede conducir a un subdimensionamiento significativo de la bomba y las tuberías. Los cálculos de diseño deben basarse en datos reológicos experimentales (curva de viscosidad vs. velocidad de cizallamiento) o, en su defecto, adoptar un enfoque conservador utilizando el valor de viscosidad más alto esperado en las condiciones de flujo de menor cizalla del sistema.</p>
+            </div>
+            <p>Esta variabilidad reológica se debe a la estructura de las micelas del surfactante en solución, cuya organización y alineamiento cambian con el flujo, la temperatura y la concentración de electrolitos (sales).[8, 9] Este comportamiento es la razón fundamental por la que se priorizan las bombas de bajo cizallamiento y se desaconsejan las bombas centrífugas.</p>
+        </section>
+
+        <section id="seguridad">
+            <h2>3.0 Análisis de Seguridad del Proceso (Extracto de Fichas de Datos de Seguridad)</h2>
+            <p>La seguridad en la manipulación del SLES 28% es primordial. La siguiente información es una síntesis de datos críticos extraídos de múltiples Fichas de Datos de Seguridad (SDS) de diversos proveedores. Es imperativo que el personal consulte la SDS específica proporcionada por el proveedor del lote de SLES en uso, ya que puede haber ligeras variaciones en la clasificación y recomendaciones.</p>
+
+            <h3>3.1 Identificación de Proveedores y Documentos de Referencia</h3>
+            <p>Este análisis se basa en la revisión de documentos de seguridad de los siguientes fabricantes/distribuidores, entre otros:</p>
+            <ul>
+                <li><strong>Redox (producto BASF):</strong> SDS para Texapon N 70, diluido a 28%.[6]</li>
+                <li><strong>Global Unified Trading:</strong> MSDS para Sodium Laureth Sulfate.[10]</li>
+                <li><strong>Union Chemicals Factory L.L.C.:</strong> MSDS para SLES.[11]</li>
+                <li><strong>Guangzhou Monsa Chemical Co., Ltd.:</strong> SDS para MONSA® SLES-28(3EO), Versión 1, 07.07.2023.[12]</li>
+            </ul>
+            <p>Se observa que, aunque la información es mayormente consistente, existen diferencias menores en las frases de peligro (p. ej., la inclusión de H302 "Nocivo en caso de ingestión" en algunas SDS [13] pero no en otras [6, 7]). Esta variabilidad subraya la necesidad de utilizar la SDS del proveedor como el documento de control para todos los procedimientos de seguridad, selección de Equipo de Protección Personal (EPP) y planes de respuesta a emergencias.</p>
+
+            <h3>3.2 Identificación de Peligros (GHS/CLP)</h3>
+            <p>El SLES 28% está clasificado como una sustancia peligrosa. Los pictogramas y frases de peligro más comunes son:</p>
+            <ul>
+                <li><strong>Pictograma GHS:</strong> GHS05 (Corrosión), GHS07 (Signo de exclamación).</li>
+                <li><strong>Palabra de Advertencia:</strong> Peligro (Danger).[10, 13]</li>
+                <li><strong>Frases de Peligro (Hazard Statements):</strong>
+                    <ul>
+                        <li><code>H315</code>: Provoca irritación cutánea.[6, 14]</li>
+                        <li><code>H318</code>: Provoca lesiones oculares graves.[6, 13]</li>
+                        <li><code>H412</code>: Nocivo para los organismos acuáticos, con efectos nocivos duraderos.[6, 10]</li>
+                    </ul>
+                </li>
+                <li><strong>Frases de Prudencia (Precautionary Statements) Clave:</strong>
+                    <ul>
+                        <li><code>P280</code>: Llevar guantes/prendas/gafas/máscara de protección.[6, 13]</li>
+                        <li><code>P273</code>: Evitar su liberación al medio ambiente.[6, 10]</li>
+                        <li><code>P305 + P351 + P338 + P310</code>: EN CASO DE CONTACTO CON LOS OJOS: Enjuagar con agua cuidadosamente durante varios minutos. Quitar las lentes de contacto, si lleva y resulta fácil. Seguir enjuagando. Llamar inmediatamente a un CENTRO DE TOXICOLOGÍA/médico.[6, 13]</li>
+                        <li><code>P302 + P352</code>: EN CASO DE CONTACTO CON LA PIEL: Lavar con abundante agua.[6, 10]</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>3.3 Manipulación y Almacenamiento</h3>
+            <h4>Manipulación Segura</h4>
+            <p>Se deben implementar controles de ingeniería, como una ventilación adecuada, para minimizar la exposición. Las duchas de seguridad y las estaciones de lavado de ojos deben estar disponibles en las inmediaciones del área de trabajo.[6, 10] Durante la manipulación, se debe evitar el contacto con la piel y los ojos, la ingestión y la inhalación de nieblas o vapores. El personal debe utilizar el EPP adecuado, que incluye guantes de protección química, gafas de seguridad y ropa de protección.[7, 15]</p>
+
+            <h4>Condiciones de Almacenamiento</h4>
+            <p>El SLES 28% debe almacenarse en un área fresca, seca y bien ventilada, alejada de la luz solar directa y de fuentes de calor o ignición.[6, 7] Los contenedores deben mantenerse herméticamente cerrados y estar fabricados con materiales compatibles (p. ej., HDPE, acero inoxidable, o tanques de acero al carbono con revestimiento).[4, 11, 15] Es crucial evitar el contacto con materiales incompatibles, como ácidos fuertes, bases fuertes y agentes oxidantes fuertes.[7, 11, 12] La temperatura de almacenamiento recomendada es típicamente entre 15 °C y 40 °C para prevenir la separación de fases o la gelificación.[4, 6]</p>
+
+            <h3>3.4 Límites de Exposición y Controles de Ingeniería</h3>
+            <p>Las SDS revisadas generalmente no establecen Límites de Exposición Ocupacional (OELs) específicos para el SLES. Sin embargo, algunas fuentes proporcionan Niveles Derivados sin Efecto (DNELs) para trabajadores, como $2,750 \text{ mg/kg bw/día}$ para exposición dérmica a largo plazo y $175 \text{ mg/m}^3$ para exposición por inhalación a largo plazo.[10] El principal método de control es la prevención de la exposición directa mediante el uso de sistemas cerrados, ventilación local exhaustiva y el uso consistente de EPP.</p>
+        </section>
+
+        <section id="propiedades">
+            <h2>4.0 Propiedades Fisicoquímicas del SLES 28%</h2>
+            <p>Una comprensión detallada de las propiedades fisicoquímicas del SLES 28% es fundamental para el diseño correcto de todos los componentes del sistema. La siguiente tabla consolida los datos de diversas fichas técnicas y fuentes de la industria, proporcionando un único punto de referencia para los cálculos de ingeniería. Se debe prestar especial atención a las notas, que aclaran el contexto y las limitaciones de cada valor.</p>
+
+            <table id="physchem-table">
+                <caption>Tabla 4.1: Propiedades Fisicoquímicas de la Solución Acuosa de SLES 28% p/p</caption>
+                <thead>
+                    <tr>
+                        <th>Propiedad</th>
+                        <th>Valor / Rango</th>
+                        <th>Condiciones / Notas</th>
+                        <th>Fuente(s)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Concentración (Materia Activa)</strong></td>
+                        <td>27.5 – 29.0 % p/p</td>
+                        <td>Base peso/peso en solución acuosa.</td>
+                        <td>[1, 2, 4, 16]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Apariencia</strong></td>
+                        <td>Líquido viscoso, de incoloro a amarillo pálido</td>
+                        <td>A temperatura ambiente (20-25 °C).</td>
+                        <td>[3, 4, 17]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>pH</strong></td>
+                        <td>6.5 – 9.5</td>
+                        <td>Medido típicamente en una dilución al 1-10% en agua. El pH de la solución al 28% puede variar.</td>
+                        <td>[3, 7, 18, 17]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Densidad / Gravedad Específica</strong></td>
+                        <td>$1.05 \text{ g/cm}^3$</td>
+                        <td>A 25 °C. Este valor es consistente en múltiples fuentes.</td>
+                        <td>[2, 11, 18]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Viscosidad</strong></td>
+                        <td>1,000 – 100,000 cP ($mPa \cdot s$)</td>
+                        <td class="alert alert-warning"><strong>No Newtoniano.</strong> El valor depende fuertemente de la velocidad de cizallamiento, temperatura y contenido de electrolitos. No debe usarse un valor único para el diseño. Este rango amplio refleja la variabilidad intrínseca del fluido.</td>
+                        <td>[1, 19]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Punto de Fluidez / Congelación</strong></td>
+                        <td>0 – 10 °C</td>
+                        <td>El producto puede volverse turbio o gelificar a bajas temperaturas. Se recomienda almacenar a >15 °C.</td>
+                        <td>[7, 11]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Punto de Ebullición</strong></td>
+                        <td>$> 100 \text{ °C}$</td>
+                        <td>A presión atmosférica; similar al agua.</td>
+                        <td>[2, 7]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tensión Superficial</strong></td>
+                        <td>~30 - 40 mN/m</td>
+                        <td>Valor estimado. Como surfactante, reduce significativamente la tensión superficial del agua (que es ~72 mN/m). El valor exacto depende de la concentración y pureza.</td>
+                        <td>[20, 21]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Presión de Vapor</strong></td>
+                        <td>Muy baja, similar al agua</td>
+                        <td>La volatilización no es un proceso de destino ambiental significativo.</td>
+                        <td>[22]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Solubilidad</strong></td>
+                        <td>Soluble en agua</td>
+                        <td>Completamente miscible con agua en todas las proporciones a temperatura de operación.</td>
+                        <td>[3, 11, 23]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Estabilidad Térmica</strong></td>
+                        <td>Estable en condiciones normales de almacenamiento y uso.</td>
+                        <td>Evitar el sobrecalentamiento (>50 °C) y la destilación hasta la sequedad, ya que puede ocurrir oxidación y descomposición térmica.</td>
+                        <td>[6, 7, 15]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Conductividad Eléctrica</strong></td>
+                        <td>Conductor</td>
+                        <td>Como sal de sodio en solución acuosa, es un electrolito y conduce la electricidad. Este es un requisito fundamental para el uso de caudalímetros magnéticos.</td>
+                        <td>[24]</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="compatibilidad">
+            <h2>5.0 Compatibilidad de Materiales en Contacto Húmedo</h2>
+            <p>La selección de materiales de construcción adecuados es un pilar fundamental para la seguridad y la vida útil del sistema de manejo de SLES 28%. La evaluación debe considerar no solo el surfactante en sí, sino también las impurezas presentes (principalmente cloruros) y los modos de falla específicos de cada familia de materiales, como la corrosión en metales y el agrietamiento por tensión en plásticos.</p>
+            <p>La siguiente calificación se utiliza en las tablas: <strong>A</strong> = Excelente, <strong>B</strong> = Bueno (efecto menor), <strong>C</strong> = Regular (efecto moderado, no recomendado para servicio continuo), <strong>D</strong> = No recomendado.</p>
+
+            <h3>5.1 Metales</h3>
+            <p>La principal consideración para los metales es la resistencia a la corrosión por picaduras y por hendiduras, que es acelerada por la presencia de iones cloruro ($Cl^-$) en el SLES. El pH del SLES (ligeramente alcalino) es generalmente favorable para los aceros inoxidables, pero el riesgo de cloruros es el factor dominante.</p>
+            
+            <table id="metals-compat-table">
+                <caption>Tabla 5.1: Compatibilidad de Metales con SLES 28%</caption>
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th>Calificación</th>
+                        <th>Límite de Temp. (°C)</th>
+                        <th>Observaciones y Notas Críticas</th>
+                        <th>Fuente(s)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Acero Inoxidable 316/316L</strong><br>($1.4401/1.4404$)</td>
+                        <td class="ratingA">A</td>
+                        <td>~60</td>
+                        <td><strong>Material de elección estándar.</strong> El mayor contenido de molibdeno ofrece una resistencia superior a la corrosión por picaduras inducida por cloruros en comparación con el 304. Adecuado para el contenido de $NaCl$ típico en SLES comercial.</td>
+                        <td>[5, 25, 26]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Acero Inoxidable 304/304L</strong><br>($1.4301/1.4307$)</td>
+                        <td class="ratingB">B</td>
+                        <td>~40</td>
+                        <td>Susceptible a la corrosión por picaduras si el contenido de cloruros supera ~150-200 ppm, lo cual es posible dado que el SLES puede contener hasta 0.5% de $NaCl$. No recomendado para servicio crítico o si no se controla el contenido de cloruro.</td>
+                        <td>[5, 25]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Acero Inoxidable Dúplex 2205</strong><br>($1.4462$)</td>
+                        <td class="ratingA">A</td>
+                        <td>>80</td>
+                        <td>Resistencia a la corrosión por cloruros superior al 316L. Considerar para temperaturas más elevadas o si se espera un contenido de cloruros anormalmente alto.</td>
+                        <td>General</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hastelloy C-276</strong><br>($2.4819$)</td>
+                        <td class="ratingA">A</td>
+                        <td>>100</td>
+                        <td>Excelente resistencia a una amplia gama de productos químicos, incluidos los cloruros a altas temperaturas. Reservado para componentes críticos (p. ej., diafragmas de instrumentos, electrodos) o condiciones de proceso extremas.</td>
+                        <td>[27]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Acero al Carbono</strong></td>
+                        <td class="ratingD">D</td>
+                        <td>N/A</td>
+                        <td>No recomendado para contacto directo debido a la corrosión generalizada en un entorno acuoso. Solo aceptable para tanques de almacenamiento si se utiliza un revestimiento interno compatible (p. ej., epóxico, ebonita).</td>
+                        <td>[15]</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>5.2 Plásticos y Termoplásticos</h3>
+            <p>Para los plásticos, el modo de falla más insidioso y crítico en servicio con surfactantes es el <strong>Agrietamiento por Corrosión Bajo Tensión Ambiental (Environmental Stress Cracking - ESC)</strong>. Este fenómeno ocurre cuando un material susceptible está bajo tensión mecánica (incluso residual de la instalación) y en contacto con un agente químico que, en ausencia de tensión, sería inofensivo. El surfactante actúa como un agente plastificante localizado, permitiendo la iniciación y propagación de grietas a niveles de tensión muy inferiores a la resistencia a la fluencia del material.[28, 29, 30] Por lo tanto, una calificación de compatibilidad química estática no es suficiente; el diseño del sistema de tuberías debe minimizar activamente la tensión.</p>
+
+            <table id="plastics-compat-table">
+                <caption>Tabla 5.2: Compatibilidad de Plásticos con SLES 28%</caption>
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th>Calificación</th>
+                        <th>Límite de Temp. (°C)</th>
+                        <th>Observaciones y Notas Críticas sobre ESC</th>
+                        <th>Fuente(s)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>PTFE (Politetrafluoroetileno)</strong></td>
+                        <td class="ratingA">A</td>
+                        <td>>150</td>
+                        <td>Resistencia química prácticamente universal. Inmune al ESC. Material preferido para revestimientos, sellos y empaquetaduras.</td>
+                        <td>[31, 32, 33]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PFA (Perfluoroalcoxi)</strong></td>
+                        <td class="ratingA">A</td>
+                        <td>>150</td>
+                        <td>Propiedades muy similares al PTFE, pero procesable por fusión. Excelente para revestimientos de válvulas e instrumentos. Inmune al ESC.</td>
+                        <td>[31, 34]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PVDF (Fluoruro de polivinilideno)</strong></td>
+                        <td class="ratingA">A</td>
+                        <td>~100</td>
+                        <td>Excelente resistencia química y significativamente mejor resistencia al ESC que las poliolefinas. Una opción robusta para tuberías y cuerpos de bombas/válvulas.</td>
+                        <td>[31, 35, 36]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PP (Polipropileno)</strong></td>
+                        <td class="ratingB">B</td>
+                        <td>~60</td>
+                        <td class="alert alert-warning"><strong>Alto riesgo de ESC.</strong> Aunque químicamente compatible en estado sin tensión, es susceptible al ESC por surfactantes. El diseño del sistema de tuberías debe minimizar la tensión (soportes continuos, torque controlado).</td>
+                        <td>[30, 37]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PE-HD (Polietileno de alta densidad)</strong></td>
+                        <td class="ratingB">B</td>
+                        <td>~50</td>
+                        <td class="alert alert-warning"><strong>Alto riesgo de ESC.</strong> Similar al PP, es muy susceptible al ESC. La norma ASTM D1693 se utiliza para evaluar la resistencia al ESC de los etilenos usando un surfactante (Igepal) como agente de prueba.</td>
+                        <td>[30, 37]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PVC-U (Policloruro de vinilo, no plastificado)</strong></td>
+                        <td class="ratingA">A</td>
+                        <td>~50</td>
+                        <td>Buena resistencia general a detergentes. Menos susceptible al ESC que las poliolefinas en esta aplicación.</td>
+                        <td>[35, 38]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CPVC (Policloruro de vinilo clorado)</strong></td>
+                        <td class="ratingC">C</td>
+                        <td>~70</td>
+                        <td>Algunas guías de fabricantes indican una resistencia limitada ("Precaución") a los detergentes, posiblemente debido a la interacción con aditivos en la formulación del CPVC. Se recomienda realizar pruebas.</td>
+                        <td>[35, 38]</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>5.3 Elastómeros y Empaquetaduras</h3>
+            <p>La selección del elastómero correcto es vital para la estanqueidad de juntas, sellos de bombas y diafragmas de válvulas. El modo de falla principal es el inchaamiento químico y la degradación, que comprometen las propiedades mecánicas del sello.</p>
+
+            <table id="elastomers-compat-table">
+                <caption>Tabla 5.3: Compatibilidad de Elastómeros con SLES 28%</caption>
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th>Calificación</th>
+                        <th>Límite de Temp. (°C)</th>
+                        <th>Observaciones y Notas Críticas</th>
+                        <th>Fuente(s)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>PTFE (sólido y tipo "envelope")</strong></td>
+                        <td class="ratingA">A</td>
+                        <td>>150</td>
+                        <td>La opción más segura para juntas. La versión "envelope" (un inserto de elastómero recubierto de PTFE) combina la resistencia química del PTFE con la elasticidad de un elastómero como EPDM.</td>
+                        <td>[39, 33]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>FFKM (Perfluoroelastómero, e.g., Kalrez®)</strong></td>
+                        <td class="ratingA">A</td>
+                        <td>>200</td>
+                        <td>Resistencia química comparable al PTFE pero con propiedades elastoméricas. La mejor opción para O-rings y sellos mecánicos en servicio crítico, aunque de alto costo.</td>
+                        <td>[32, 40]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>EPDM (Etileno Propileno Dieno)</strong></td>
+                        <td class="ratingA">A</td>
+                        <td>~100</td>
+                        <td><strong>Excelente opción de costo-beneficio.</strong> Muy buena resistencia a soluciones acuosas, detergentes y cáusticos. Ampliamente utilizado para sellos en esta industria.</td>
+                        <td>[32, 40]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>FKM (Fluoroelastómero, e.g., Viton®)</strong></td>
+                        <td class="ratingB">B</td>
+                        <td>~150</td>
+                        <td>Generalmente buena resistencia, pero la compatibilidad puede depender del grado específico de FKM y de los aditivos en la formulación del SLES. Se recomienda verificar con el proveedor del sello.</td>
+                        <td>[32, 40]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>NBR (Nitrilo, Buna-N)</strong></td>
+                        <td class="ratingD">D</td>
+                        <td>~70</td>
+                        <td><strong>No recomendado.</strong> El NBR es conocido por su pobre resistencia a muchos surfactantes, lo que resulta en un hinchamiento significativo y una rápida degradación de sus propiedades mecánicas.</td>
+                        <td>[32, 40]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Silicona (VMQ)</strong></td>
+                        <td class="ratingD">D</td>
+                        <td>~150</td>
+                        <td>Resistencia química limitada. No es una opción adecuada para el servicio continuo con SLES.</td>
+                        <td>[41]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Neopreno (CR)</strong></td>
+                        <td class="ratingC">C</td>
+                        <td>~80</td>
+                        <td>Resistencia moderada. Superado por EPDM y FKM en rendimiento y fiabilidad para esta aplicación.</td>
+                        <td>[32, 40]</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="instrumentacion">
+            <h2>6.0 Especificación de Instrumentación de Proceso</h2>
+            <p>La instrumentación para el servicio de SLES 28% debe seleccionarse considerando los desafíos específicos que presenta el fluido: conductividad eléctrica, alta viscosidad, tendencia al recubrimiento de superficies y formación de espuma. La selección de tecnología y materiales mojados es crucial para asegurar mediciones fiables y de bajo mantenimiento.</p>
+
+            <h3>6.1 Medición de Caudal</h3>
+            <ul>
+                <li><strong>Tecnología Recomendada: Caudalímetro Magnético (Magmeter)</strong>. Es la tecnología de elección debido a su diseño sin obstrucciones, lo que resulta en una pérdida de carga mínima, y su principio de funcionamiento que requiere un fluido conductor, condición que el SLES 28% cumple.[24, 42]
+                    <ul>
+                        <li><strong>Materiales Mojados:</strong>
+                            <ul>
+                                <li><strong>Revestimiento (Liner):</strong> Se recomienda <strong>PTFE</strong> o <strong>PFA</strong> por su superior resistencia química y superficies antiadherentes, lo que ayuda a minimizar el recubrimiento.[43, 44]</li>
+                                <li><strong>Electrodos:</strong> <strong>Hastelloy C-276</strong> o <strong>Tantalio</strong> son las opciones más robustas para resistir la corrosión por cloruros a largo plazo. Acero inoxidable 316L es una alternativa viable pero menos conservadora.[45, 46]</li>
+                            </ul>
+                        </li>
+                        <li><strong>Consideraciones de Diseño:</strong> El recubrimiento de los electrodos es un riesgo operativo que puede causar deriva en la medición. Para mitigar esto, se deben implementar las siguientes estrategias:
+                            <ol>
+                                <li>Dimensionar la tubería para mantener una velocidad de flujo superior a 1 m/s, promoviendo un efecto de autolimpieza.</li>
+                                <li>Utilizar electrodos con geometrías especiales diseñadas para reducir el recubrimiento, como los electrodos "bullet-nose".[44]</li>
+                                <li>Implementar diagnósticos avanzados del transmisor que puedan detectar y alertar sobre condiciones de recubrimiento de electrodos.</li>
+                            </ol>
+                        </li>
+                    </ul>
+                </li>
+                <li><strong>Tecnología Alternativa: Caudalímetro Coriolis</strong>. Ofrece una excelente precisión y mide el flujo másico directamente, siendo inmune a las variaciones de viscosidad, densidad y conductividad del fluido.
+                    <ul>
+                        <li><strong>Materiales Mojados:</strong> Tubos de medición en <strong>Acero Inoxidable 316L</strong> o <strong>Hastelloy C-276</strong>.[47, 27]</li>
+                        <li><strong>Consideraciones:</strong> El costo de capital es significativamente mayor y la pérdida de carga es más alta que en un magmeter. Los diseños de tubo recto (p. ej., KROHNE OPTIMASS 7000/7010) son preferibles para minimizar la pérdida de carga y facilitar la drenabilidad y limpieza.[48, 27]</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>6.2 Medición de Presión y Nivel</h3>
+            <ul>
+                <li><strong>Medición de Presión:</strong> Se deben utilizar <strong>transmisores de presión con sello de diafragma remoto</strong>. Esta configuración aísla el sensor del fluido viscoso, previniendo la obstrucción del puerto de proceso.
+                    <ul>
+                        <li><strong>Materiales Mojados:</strong> El diafragma debe ser de <strong>Hastelloy C-276</strong> o <strong>Tantalio</strong>, idealmente con un recubrimiento de PTFE para maximizar la resistencia química y minimizar la adhesión del producto. El montaje al proceso debe ser de tipo "flush" (a ras) para evitar zonas muertas.</li>
+                    </ul>
+                </li>
+                <li><strong>Medición de Nivel (Tanques):</strong>
+                    <ul>
+                        <li><strong>Tecnología Recomendada: Radar sin contacto (FMCW) de 80 GHz</strong>. Esta es la tecnología superior para esta aplicación. La alta frecuencia (80 GHz) permite un haz de radar muy enfocado, que evita interferencias de agitadores u otras obstrucciones internas del tanque.
+                            <ul>
+                                <li><strong>Manejo de Espuma:</strong> Los transmisores modernos de 80 GHz, como los de la serie Micropilot de Endress+Hauser, incorporan algoritmos avanzados y tecnologías como "Heartbeat Technology" que pueden detectar la formación de espuma y, en muchos casos, medir el nivel real del líquido debajo de la capa de espuma.[49, 50, 51]</li>
+                                <li><strong>Materiales Mojados:</strong> La antena puede ser encapsulada en <strong>PTFE</strong> o <strong>PEEK</strong>, ofreciendo una excelente compatibilidad química y una superficie lisa que dificulta la adhesión.[52]</li>
+                            </ul>
+                        </li>
+                        <li><strong>Tecnologías No Recomendadas:</strong>
+                            <ul>
+                                <li><strong>Radar de Onda Guiada (GWR):</strong> No se recomienda. La sonda que está en contacto directo con el producto es altamente susceptible a un recubrimiento severo, lo que atenuaría la señal de microondas hasta el punto de perder la medición.</li>
+                                <li><strong>Ultrasónico:</strong> No se recomienda. La espuma densa absorbe y dispersa las ondas de sonido, haciendo que la medición no sea fiable.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>6.3 Medición de Temperatura y Válvulas</h3>
+            <ul>
+                <li><strong>Medición de Temperatura:</strong> Se puede utilizar un sensor RTD Pt100 estándar. Se recomienda el uso de un <strong>termopozo</strong> de Acero Inoxidable 316L para permitir el reemplazo del sensor sin vaciar el sistema. Para mediciones no invasivas, se pueden considerar sensores de montaje en superficie.</li>
+                <li><strong>Válvulas de Aislamiento y Control:</strong>
+                    <ul>
+                        <li><strong>Válvulas de Diafragma:</strong> Son una excelente opción, especialmente para aplicaciones sanitarias. Se recomienda un cuerpo de Acero Inoxidable 316L con un diafragma de dos piezas (EPDM como respaldo y <strong>PTFE</strong> en contacto con el producto).</li>
+                        <li><strong>Válvulas de Bola:</strong> Una alternativa robusta. Se debe especificar un cuerpo de Acero Inoxidable 316L, una bola de 316L y asientos de <strong>PTFE</strong> o TFM.</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <section id="bombas">
+            <h2>7.0 Selección y Comparativa de Tecnologías de Bombeo</h2>
+            <p>La selección de la bomba es la decisión de ingeniería más crítica para el sistema de manejo de SLES 28%. La elección incorrecta puede resultar en una generación incontrolable de espuma, degradación del producto, cavitación, altos costos de mantenimiento y fallas operativas. Los criterios de selección primordiales son el bajo cizallamiento, la capacidad de manejar alta viscosidad y la fiabilidad. La siguiente matriz de decisión compara las tecnologías de bombeo viables frente a estos criterios.</p>
+
+            <table id="pump-decision-matrix">
+                <caption>Tabla 7.1: Matriz de Decisión para Selección de Bomba en Servicio de SLES 28% (Calificación: 1=Pobre, 5=Excelente)</caption>
+                <thead>
+                    <tr>
+                        <th>Tecnología de Bomba</th>
+                        <th>Manejo de Viscosidad</th>
+                        <th>Nivel de Cizallamiento</th>
+                        <th>Riesgo de Espuma</th>
+                        <th>NPSHr Típico</th>
+                        <th>Mantenimiento</th>
+                        <th>Costo de Capital Relativo</th>
+                        <th>Recomendación General</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Lóbulo Rotativo</strong></td>
+                        <td style="text-align:center;">5</td>
+                        <td style="text-align:center;">5 (Muy Bajo)</td>
+                        <td style="text-align:center;">5 (Muy Bajo)</td>
+                        <td style="text-align:center;">Bajo</td>
+                        <td style="text-align:center;">3 (Moderado)</td>
+                        <td style="text-align:center;">$$$$</td>
+                        <td class="ratingA"><strong>Muy Recomendada</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cavidad Progresiva (PCP)</strong></td>
+                        <td style="text-align:center;">5</td>
+                        <td style="text-align:center;">5 (Muy Bajo)</td>
+                        <td style="text-align:center;">5 (Muy Bajo)</td>
+                        <td style="text-align:center;">Muy Bajo</td>
+                        <td style="text-align:center;">2 (Estator es consumible)</td>
+                        <td style="text-align:center;">$$$</td>
+                        <td class="ratingA"><strong>Muy Recomendada</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Doble Diafragma (AODD)</strong></td>
+                        <td style="text-align:center;">4</td>
+                        <td style="text-align:center;">4 (Bajo)</td>
+                        <td style="text-align:center;">4 (Bajo)</td>
+                        <td style="text-align:center;">Bajo</td>
+                        <td style="text-align:center;">4 (Simple)</td>
+                        <td style="text-align:center;">$$</td>
+                        <td class="ratingA"><strong>Recomendada</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Peristáltica</strong></td>
+                        <td style="text-align:center;">4</td>
+                        <td style="text-align:center;">5 (Muy Bajo)</td>
+                        <td style="text-align:center;">5 (Muy Bajo)</td>
+                        <td style="text-align:center;">Muy Bajo</td>
+                        <td style="text-align:center;">2 (Manguera es consumible)</td>
+                        <td style="text-align:center;">$$$</td>
+                        <td class="ratingB"><strong>Buena Alternativa (Caudales Bajos)</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Centrífuga</strong></td>
+                        <td style="text-align:center;">1</td>
+                        <td style="text-align:center;">1 (Muy Alto)</td>
+                        <td style="text-align:center;">1 (Muy Alto)</td>
+                        <td style="text-align:center;">Moderado a Alto</td>
+                        <td style="text-align:center;">5 (Bajo)</td>
+                        <td style="text-align:center;">$</td>
+                        <td class="ratingD"><strong>No Recomendada</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>7.1 Análisis Detallado por Tecnología</h3>
+
+            <h4>7.1.1 Bomba de Lóbulo Rotativo</h4>
+            <div class="alert alert-info">
+                <p><strong>Principio:</strong> Dos rotores (lóbulos) giran en direcciones opuestas dentro de una carcasa, creando cavidades que transportan el fluido desde la succión hasta la descarga sin contacto metal-metal.</p>
+                <p><strong>Análisis para SLES 28%:</strong> Esta es una de las tecnologías más adecuadas. Su acción de bombeo extremadamente suave impone un cizallamiento mínimo al fluido, lo que preserva la estructura micelar del surfactante y previene casi por completo la formación de espuma. Su capacidad para manejar viscosidades altas y variables es excelente. Además, los diseños sanitarios son estándar, lo que las hace ideales para aplicaciones de cuidado personal, cumpliendo con normativas como 3-A y ASME BPE.</p>
+                <ul>
+                    <li><strong>Pros:</strong> Cizallamiento muy bajo, flujo suave y casi sin pulsaciones, alta eficiencia, excelente para aplicaciones sanitarias (CIP/SIP), reversible.</li>
+                    <li><strong>Contras:</strong> Costo de capital elevado, no puede funcionar en seco, sensible a partículas abrasivas.</li>
+                    <li><strong>Materiales Recomendados:</strong>
+                        <ul>
+                            <li><strong>Partes Húmedas (Carcasa, Rotores):</strong> Acero Inoxidable 316L.</li>
+                            <li><strong>Sellos Mecánicos:</strong> Caras de SiC/SiC. Elastómeros en <strong>EPDM</strong>, <strong>FKM</strong> o <strong>FFKM</strong>.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Proveedores de Referencia:</strong> Viking Pump (menciona explícitamente "Soaps and surfactants" como aplicación).[53, 54, 55]</li>
+                </ul>
+            </div>
+
+            <h4>7.1.2 Bomba de Cavidad Progresiva (PCP)</h4>
+            <div class="alert alert-info">
+                <p><strong>Principio:</strong> Un rotor helicoidal metálico gira excéntricamente dentro de un estator elastomérico de doble hélice, creando una serie de cavidades selladas que avanzan desde la succión a la descarga.</p>
+                <p><strong>Análisis para SLES 28%:</strong> Excelente opción, especialmente si la viscosidad es extremadamente alta o si hay sólidos en suspensión. El bombeo es de muy bajo cizallamiento y completamente libre de pulsaciones. El NPSHr es excepcionalmente bajo, lo que las hace ideales para condiciones de succión difíciles. El principal punto de atención es la compatibilidad del estator elastomérico con el SLES y con los productos químicos de limpieza (CIP).</p>
+                <ul>
+                    <li><strong>Pros:</strong> Maneja viscosidades extremas, flujo no pulsante, cizallamiento muy bajo, NPSHr muy bajo, puede manejar sólidos.</li>
+                    <li><strong>Contras:</strong> Gran huella física, el estator es una pieza de desgaste con limitaciones de temperatura y compatibilidad química, no puede funcionar en seco.</li>
+                    <li><strong>Materiales Recomendados:</strong>
+                        <ul>
+                            <li><strong>Rotor:</strong> Acero Inoxidable 316L (a menudo con recubrimiento de cromo duro).</li>
+                            <li><strong>Estator:</strong> <strong>EPDM</strong> es una buena opción. Se debe verificar la compatibilidad del NBR, ya que puede hincharse.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Proveedores de Referencia:</strong> Moyno (reconocido por su capacidad para manejar fluidos viscosos y sensibles al cizallamiento).[56, 57, 58]</li>
+                </ul>
+            </div>
+
+            <h4>7.1.3 Bomba de Doble Diafragma Operada por Aire (AODD)</h4>
+            <div class="alert alert-info">
+                <p><strong>Principio:</strong> El aire comprimido actúa alternativamente sobre dos diafragmas flexibles, que, a través de válvulas de bola, succionan y descargan el fluido.</p>
+                <p><strong>Análisis para SLES 28%:</strong> Una solución robusta, versátil y de menor costo de capital. El cizallamiento es bajo, y son excelentes para el autocebado y pueden funcionar en seco sin dañarse. El principal inconveniente es el flujo pulsante, que puede requerir amortiguadores de pulsaciones en la línea de descarga para proteger la instrumentación y evitar vibraciones. El consumo de aire comprimido también representa un costo operativo energético significativo.</p>
+                <ul>
+                    <li><strong>Pros:</strong> Puede funcionar en seco, autocebante, bajo cizallamiento, construcción sin sellos, costo de capital moderado.</li>
+                    <li><strong>Contras:</strong> Flujo pulsante, requiere aire comprimido (baja eficiencia energética), puede ser ruidosa.</li>
+                    <li><strong>Materiales Recomendados:</strong>
+                        <ul>
+                            <li><strong>Cuerpo:</strong> <strong>Polipropileno (PP)</strong>, <strong>PVDF</strong> o Acero Inoxidable 316L.</li>
+                            <li><strong>Diafragmas y Bolas:</strong> <strong>PTFE</strong> (a menudo con respaldo de Santoprene o EPDM) o <strong>Santoprene</strong>.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Proveedores de Referencia:</strong> Graco (la serie Husky es compatible con "Detergents").[59, 60, 61, 62]</li>
+                </ul>
+            </div>
+            
+            <h4>7.1.4 Bomba Centrífuga</h4>
+            <div class="alert alert-danger">
+                <p><strong>Principio:</strong> Un impulsor giratorio de alta velocidad imparte energía cinética al fluido, convirtiéndola en presión.</p>
+                <p><strong>Análisis para SLES 28%:</strong> <strong>No recomendada para esta aplicación.</strong> El principio de funcionamiento de una bomba centrífuga es inherentemente de alto cizallamiento. El paso del SLES a través del impulsor a alta velocidad actuaría como un mezclador de alta intensidad, incorporando aire y generando una cantidad masiva de espuma.[63] Esto no solo degrada el producto, sino que puede llevar a una condición de "bloqueo por espuma" (foam lock) donde la bomba pierde el cebado y deja de bombear. Además, el rendimiento de una bomba centrífuga (caudal y altura) se ve severamente degradado por fluidos de alta viscosidad, lo que requiere un sobredimensionamiento significativo del motor y resulta en una operación muy ineficiente.[64]</p>
+                <ul>
+                    <li><strong>Pros:</strong> Bajo costo de capital, diseño simple, bajo mantenimiento.</li>
+                    <li><strong>Contras:</strong> Cizallamiento extremadamente alto, generación masiva de espuma, rendimiento muy pobre con alta viscosidad, riesgo de cavitación y bloqueo por espuma.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="diseno">
+            <h2>8.0 Criterios de Diseño del Sistema de Tuberías</h2>
+            <p>El diseño del sistema de tuberías debe ir más allá de la simple contención y transporte del fluido. Debe diseñarse proactivamente para mitigar los problemas inherentes al SLES 28%, como la formación de espuma, la limpieza y el riesgo de ESC en materiales plásticos.</p>
+
+            <h3>8.1 Materiales y Componentes</h3>
+            <ul>
+                <li><strong>Tubería:</strong>
+                    <ul>
+                        <li><strong>Opción Primaria:</strong> Acero Inoxidable 316L, Schedule 10S o superior. Ofrece una excelente resistencia química y robustez mecánica.</li>
+                        <li><strong>Opción Alternativa:</strong> Polipropileno (PP) o PVDF. Si se utiliza, el sistema de soportes debe ser de tipo continuo (bandeja o canal) para distribuir la carga y minimizar la tensión puntual, reduciendo así el riesgo de ESC. Los soportes tipo grapa o colgantes individuales deben evitarse.</li>
+                    </ul>
+                </li>
+                <li><strong>Empaquetaduras (Gaskets):</strong> Para conexiones bridadas, se deben utilizar juntas de <strong>PTFE</strong>, ya sea de tipo sólido o "envelope" con un núcleo de EPDM. Esto garantiza la máxima resistencia química y un sellado fiable.</li>
+                <li><strong>Válvulas:</strong> Como se detalla en la sección de instrumentación, se prefieren las válvulas de diafragma (cuerpo 316L, diafragma PTFE/EPDM) o de bola (cuerpo 316L, asientos PTFE).</li>
+                <li><strong>Conexiones:</strong> Para aplicaciones industriales estándar, se utilizarán bridas según ASME B16.5. Si la aplicación requiere un diseño sanitario (p. ej., para productos de cuidado personal), se deben especificar conexiones tipo "clamp" (Tri-Clamp® o similar) que cumplan con los requisitos de <strong>ASME BPE</strong>.[65, 66]</li>
+            </ul>
+
+            <h3>8.2 Diseño para Mitigación de Espuma y Drenabilidad</h3>
+            <ul>
+                <li><strong>Llenado de Tanques:</strong> Todas las líneas que alimentan tanques de almacenamiento o proceso deben terminar en una <strong>tubería de inmersión (dip pipe)</strong> que descargue el fluido por debajo del nivel mínimo de líquido. Esto evita la caída libre del SLES, que es una fuente principal de aireación y formación de espuma.</li>
+                <li><strong>Velocidad de Flujo:</strong> Se debe diseñar para mantener velocidades de flujo moderadas, típicamente en el rango de 1 a 2 m/s. Velocidades demasiado altas aumentan la turbulencia y el cizallamiento en la pared de la tubería, mientras que velocidades muy bajas pueden promover la deposición de producto.</li>
+                <li><strong>Venteo:</strong> Los tanques de almacenamiento y proceso deben estar equipados con venteos de tamaño adecuado para permitir la entrada y salida de aire durante el llenado y vaciado. En aplicaciones donde la espuma es un problema persistente, se puede considerar la instalación de un <strong>rompedor de espuma</strong> mecánico o un sistema de dosificación de antiespumante en el tanque.</li>
+                <li><strong>Drenabilidad y Limpieza (CIP):</strong> El trazado de las tuberías debe diseñarse para ser completamente drenable. Se debe mantener una pendiente constante (mínimo 1:100 o 1%) hacia puntos bajos designados, equipados con válvulas de drenaje. Se deben eliminar los "tramos muertos" (dead legs) donde el fluido pueda estancarse, siguiendo las directrices de ASME BPE si aplica (p. ej., la regla L/D < 2).</li>
+            </ul>
+        </section>
+
+        <section id="fallas">
+            <h2>9.0 Análisis de Fallas y Estrategias de Mitigación</h2>
+            <p>Anticipar los modos de falla potenciales es crucial para diseñar un sistema robusto. A continuación, se describen los problemas más comunes reportados o esperados en el manejo de SLES 28% y las estrategias de mitigación correspondientes.</p>
+
+            <table id="failure-analysis-table">
+                <caption>Tabla 9.1: Modos de Falla Comunes y Medidas de Mitigación</caption>
+                <thead>
+                    <tr>
+                        <th>Modo de Falla</th>
+                        <th>Causa Raíz Probable</th>
+                        <th>Estrategia de Mitigación Primaria</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Falla prematura de sellos/empaques (hinchamiento, degradación)</strong></td>
+                        <td>Incompatibilidad química del elastómero (p. ej., uso de NBR o Silicona).</td>
+                        <td>Especificar materiales de sellado de alta compatibilidad: <strong>PTFE, FFKM, o EPDM</strong>. Verificar la compatibilidad con el proveedor para el grado específico.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Agrietamiento y fuga en tuberías de plástico (PP, PE-HD)</strong></td>
+                        <td><strong>Environmental Stress Cracking (ESC)</strong>, causado por la combinación de tensión mecánica (instalación, presión) y el contacto con el surfactante.[28, 29, 30]</td>
+                        <td>1. Priorizar materiales con mayor resistencia al ESC como <strong>PVDF</strong>.<br>2. Si se usa PP/PE-HD, diseñar un sistema de soportes continuo para minimizar la tensión.<br>3. Asegurar un torque de apriete correcto en las bridas.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Deriva o pérdida de señal en caudalímetro magnético</strong></td>
+                        <td>Recubrimiento (coating) de los electrodos con una capa de SLES semi-sólida o gelificada, que aísla eléctricamente los electrodos del fluido.</td>
+                        <td>1. Mantener una velocidad de flujo > 1 m/s.<br>2. Utilizar electrodos de diseño especial (p. ej., "bullet-nose").<br>3. Programar limpiezas periódicas (CIP) y utilizar diagnósticos del medidor para monitorear la salud de los electrodos.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cavitación de la bomba o "Bloqueo por Espuma" (Foam Lock)</strong></td>
+                        <td>1. NPSH disponible (NPSHa) insuficiente debido a la alta viscosidad y la caída de presión en la línea de succión.<br>2. Aspiración de grandes volúmenes de espuma desde el tanque de succión.</td>
+                        <td>1. Realizar un cálculo conservador del NPSHa, considerando la máxima viscosidad esperada.<br>2. Ubicar la bomba lo más cerca posible del tanque de succión.<br>3. Utilizar una tubería de succión de diámetro generoso y con mínimas restricciones.<br>4. Implementar medidas de control de espuma en el tanque de succión.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Generación excesiva de espuma en todo el sistema</strong></td>
+                        <td>Alto cizallamiento impartido al fluido, principalmente por el uso de una bomba inadecuada (centrífuga) o por la caída libre del líquido en los tanques.</td>
+                        <td>1. Utilizar exclusivamente bombas de desplazamiento positivo de <strong>bajo cizallamiento</strong> (lóbulo, PCP, AODD).<br>2. Diseñar todas las entradas a tanques con <strong>tuberías de inmersión</strong>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pérdida de calibración en medidor de nivel hidrostático</strong></td>
+                        <td>Acumulación de producto denso en el puerto del sensor o cambios en la densidad del fluido debido a la aireación/espuma.</td>
+                        <td>1. Utilizar medidores de nivel por <strong>radar sin contacto de 80 GHz</strong>.<br>2. Si se usa un sensor hidrostático, debe ser de montaje "flush" con un sello de diafragma.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="operacion">
+            <h2>10.0 Guía de Operación, Mantenimiento y Limpieza (CIP/SIP)</h2>
+            <p>Las buenas prácticas operativas y de mantenimiento son esenciales para maximizar la vida útil del equipo y garantizar una producción consistente y segura.</p>
+
+            <h3>10.1 Operación del Sistema</h3>
+            <ul>
+                <li><strong>Arranque y Parada:</strong> Antes del arranque inicial, el sistema debe ser purgado y limpiado. Las bombas de desplazamiento positivo (lóbulo, PCP) nunca deben funcionar en seco, por lo que se debe asegurar que la línea de succión esté completamente cebada antes de la puesta en marcha. Las bombas AODD y peristálticas son más tolerantes al funcionamiento en seco por cortos períodos.</li>
+                <li><strong>Control de Espuma:</strong> El nivel en los tanques debe ser monitoreado continuamente. Si se utiliza la tecnología de radar recomendada, las alarmas de alto nivel de espuma pueden automatizar la dosificación de agentes antiespumantes o reducir la velocidad de llenado para controlar el proceso.</li>
+                <li><strong>Almacenamiento:</strong> Los tanques de almacenamiento de SLES deben tener respiraderos para evitar la presurización o el vacío durante las transferencias. Si el almacenamiento es en exteriores o en áreas no climatizadas, se debe considerar el trazado térmico y el aislamiento para mantener la temperatura del producto por encima de 15 °C y prevenir la gelificación.[6]</li>
+            </ul>
+
+            <h3>10.2 Limpieza en Sitio (Clean-in-Place - CIP)</h3>
+            <p>Un protocolo de CIP bien diseñado es fundamental para mantener la higiene del sistema y eliminar los depósitos de SLES, que pueden endurecerse con el tiempo. Los materiales recomendados en este informe son compatibles con los regímenes de CIP estándar.</p>
+            <ul>
+                <li><strong>Secuencia Típica de CIP:</strong>
+                    <ol>
+                        <li><strong>Enjuague Inicial:</strong> Agua a temperatura ambiente para eliminar el producto residual a granel.</li>
+                        <li><strong>Lavado Cáustico:</strong> Solución de hidróxido de sodio ($NaOH$) al 1-2% a una temperatura de 60-70 °C. Esto es eficaz para saponificar y eliminar residuos orgánicos.</li>
+                        <li><strong>Enjuague Intermedio:</strong> Agua para eliminar la solución cáustica.</li>
+                        <li><strong>Lavado Ácido (Opcional):</strong> Solución de ácido nítrico ($HNO_3$) o ácido cítrico al 0.5-1% para eliminar depósitos minerales si se utiliza agua dura.</li>
+                        <li><strong>Enjuague Final:</strong> Agua de calidad apropiada (p. ej., agua purificada) hasta que la conductividad y el pH del agua de retorno sean iguales a los del agua de entrada.</li>
+                    </ol>
+                </li>
+                <li><strong>Consideraciones de Compatibilidad:</strong>
+                    <ul>
+                        <li><strong>Metales (316L, Hastelloy):</strong> Totalmente compatibles con los químicos y temperaturas de CIP.</li>
+                        <li><strong>Plásticos (PVDF, PP):</strong> PVDF es compatible con las temperaturas de CIP. El PP tiene un límite de temperatura más bajo (~60-80 °C), por lo que la temperatura del ciclo cáustico debe ser controlada cuidadosamente.</li>
+                        <li><strong>Elastómeros (PTFE, FFKM, EPDM):</strong> Son compatibles con los químicos de CIP. EPDM tiene una excelente resistencia al vapor y a las soluciones cáusticas calientes.</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>10.3 Esterilización en Sitio (Steam-in-Place - SIP)</h3>
+            <p>Si la aplicación requiere esterilización (común en la fabricación de productos farmacéuticos o de cuidado personal), el sistema debe diseñarse para soportar vapor a alta temperatura (típicamente 121 °C o más).</p>
+            <ul>
+                <li><strong>Compatibilidad de Materiales con SIP:</strong>
+                    <ul>
+                        <li><strong>Compatibles:</strong> Acero Inoxidable 316L, PVDF, PTFE, PFA, FFKM, EPDM (grados para vapor), Silicona (grados para vapor).</li>
+                        <li><strong>No Compatibles:</strong> PVC, CPVC, PP, PE-HD, NBR, Neopreno.</li>
+                    </ul>
+                </li>
+                <li><strong>Diseño del Sistema para SIP:</strong> El sistema debe diseñarse para permitir un drenaje completo del condensado, incluyendo la instalación de trampas de vapor en puntos bajos. Se deben tener en cuenta las tensiones por expansión térmica en el diseño de soportes de tuberías.</li>
+            </ul>
+        </section>
+
+        <section id="normas">
+            <h2>11.0 Marco Normativo y Estándares Aplicables</h2>
+            <p>El diseño, la fabricación, la instalación y la operación del sistema de manejo de SLES deben cumplir con un conjunto de normas y códigos de la industria para garantizar la seguridad, la calidad y la conformidad regulatoria. A continuación, se enumeran los estándares más relevantes para este proyecto.</p>
+
+            <table id="standards-table">
+                <caption>Tabla 11.1: Normas y Guías de Ingeniería Aplicables</caption>
+                <thead>
+                    <tr>
+                        <th>Norma / Código</th>
+                        <th>Organismo</th>
+                        <th>Ámbito de Aplicación Relevante</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>ASME B31.3 - Process Piping</strong></td>
+                        <td>American Society of Mechanical Engineers</td>
+                        <td>Rige el diseño, materiales, fabricación, montaje, inspección y pruebas de los sistemas de tuberías de proceso para productos químicos. Es el código principal para el diseño de la tubería.[67, 68, 69]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ASTM D543</strong></td>
+                        <td>ASTM International</td>
+                        <td>Prácticas estándar para evaluar la resistencia de los plásticos a los reactivos químicos. Es el método de referencia para determinar la compatibilidad y el riesgo de ESC en los materiales plásticos seleccionados.[36, 70, 71]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>API 676 - Positive Displacement Pumps—Rotary</strong></td>
+                        <td>American Petroleum Institute</td>
+                        <td>Establece los requisitos mínimos para bombas de desplazamiento positivo rotativas (incluyendo lóbulo y cavidad progresiva) para servicio en la industria del petróleo, petroquímica y gas. Aunque su origen es petroquímico, sus criterios de robustez y fiabilidad son una excelente referencia para servicios químicos exigentes.[72]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ASME BPE - Bioprocessing Equipment</strong></td>
+                        <td>American Society of Mechanical Engineers</td>
+                        <td>Estándar de referencia para el diseño de equipos en industrias biofarmacéuticas y de cuidado personal. Define requisitos para materiales, acabado superficial (Ra), diseño higiénico, drenabilidad, uniones y soldadura para prevenir la contaminación microbiana. Aplicable si el SLES se utiliza en productos de consumo que requieren alta pureza.[65, 73, 66]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>GHS / CLP / REACH</strong></td>
+                        <td>Naciones Unidas / ECHA</td>
+                        <td>Regulaciones globales y europeas para la clasificación, etiquetado y envasado de sustancias químicas. Definen el contenido y formato de las Fichas de Datos de Seguridad (SDS), que son la fuente principal de información sobre peligros.[10, 13, 14]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ISO 2852 / ASME BPE</strong></td>
+                        <td>ISO / ASME</td>
+                        <td>Estándares que definen las dimensiones y tolerancias para las conexiones sanitarias tipo "clamp", si se requiere un diseño higiénico.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="referencias">
+            <h2>12.0 Anexos y Referencias</h2>
+
+            <h3>12.1 Anexos</h3>
+            <details>
+                <summary>Anexo A: Plantilla de Especificación - Bomba de Lóbulo Rotativo</summary>
+                <div>
+                    <pre>
+HOJA DE DATOS - BOMBA DE DESPLAZAMIENTO POSITIVO
+--------------------------------------------------
+1.  Servicio: Bombeo de SLES 28%
+2.  Tag No.: P-XXXX
+3.  Fluido: SLES 28% (Solución acuosa)
+4.  Temperatura de Operación: 25 °C (Rango 10-40 °C)
+5.  Viscosidad de Diseño: 10,000 cP (Considerar rango completo)
+6.  Densidad: 1050 kg/m³
+7.  Caudal (Normal/Máx): X / Y m³/h
+8.  Presión Diferencial: Z bar
+9.  NPSH Disponible (NPSHa): W m
+--------------------------------------------------
+BOMBA
+--------------------------------------------------
+10. Tipo: Lóbulo Rotativo, Sanitaria
+11. Fabricante/Modelo: (A especificar)
+12. Conexiones (Succión/Descarga): DN XX / DN YY, Tipo Clamp (ASME BPE)
+13. Materiales de Construcción:
+    - Carcasa: Acero Inoxidable 316L
+    - Rotores: Acero Inoxidable 316L
+    - Ejes: Acero Inoxidable 316L
+14. Sello Mecánico:
+    - Tipo: Simple, Cartucho
+    - Caras (Rotatoria/Estacionaria): SiC / SiC
+    - Elastómeros: FFKM (Kalrez®) o EPDM
+    - Plan de Lavado: API Plan 11
+--------------------------------------------------
+MOTOR
+--------------------------------------------------
+15. Potencia: (A calcular por proveedor) kW
+16. Velocidad: Variable (VFD), máx. XXX RPM
+17. Área Clasificada: (A especificar)
+--------------------------------------------------
+</pre>
+                </div>
+            </details>
+
+            <details>
+                <summary>Anexo B: Datos JSON para Integración</summary>
+                <div>
+<pre>
+<code>
+&lt;script type="application/json" id="sles_data"&gt;
+{
+  "fluid": "SLES 28%",
+  "properties": {
+    "concentration_wt_percent": { "value": 28, "range": [27.5, 29.0] },
+    "density_kg_m3": { "value": 1050, "temperature_C": 25 },
+    "viscosity_cP": { "value": "1000-100000", "notes": "Non-Newtonian, shear-thinning" },
+    "ph": { "value": "6.5-9.5", "notes": "in 1-10% solution" }
+  },
+  "compatibility": {
+    "metals":,
+    "plastics":,
+    "elastomers":
+  },
+  "recommended_pumps":,
+  "not_recommended_pumps": ["Centrifugal"]
+}
+&lt;/script&gt;
+</code>
+</pre>
+                </div>
+            </details>
+
+            <h3>12.2 Referencias Citadas</h3>
+            <footer>
+                <ul>
+                    <li>[6] Redox. (n.d.). <em>Safety Data Sheet - Texapon N 70</em>.</li>
+                    <li>[13] GHS. (2019). <em>Safety Data Sheet for Chemicals - Sodium Lauryl Ether Sulfate 70%</em>.</li>
+                    <li>[7] Acme-Hardesty. (n.d.). <em>Sodium Lauryl Sulfate 28% SDS</em>.</li>
+                    <li>[3] Allied Industries. (n.d.). <em>Technical Data Sheet of SLES 28%</em>.</li>
+                    <li>[1] Basekim. (2022). <em>Sodium Lauryl Ether Sulfate (SLES) Product Information</em>.</li>
+                    <li>[10] Global Unified Trading. (2019). <em>Safety Data Sheet - Sodium Laureth Sulfate</em>.</li>
+                    <li>[18] Ozone Enterprise. (n.d.). <em>SLES 28%</em>.</li>
+                    <li>[2] Unichem LLC. (n.d.). <em>Sodium Lauryl Ether Sulfate (Pearly) 28% Technical Data Sheet</em>.</li>
+                    <li>[11] Union Chemicals Factory. (n.d.). <em>SLES MSDS</em>.</li>
+                    <li>[14] Carl Roth. (n.d.). <em>Safety Data Sheet - Sodium lauryl ether sulfate 70%</em>.</li>
+                    <li>[74] Vidisha Impex Private Limited. (n.d.). <em>Sodium Lauryl Ether Sulphate(SLES 28% Liquid)</em>.</li>
+                    <li>[16] Ittehad Chemicals. (2023). <em>Technical Data Sheet (TDS) for SLES</em>.</li>
+                    <li>[4] Allied Industries. (n.d.). <em>Sodium Lauryl Ether Sulphate (SLES 28%)</em>.</li>
+                    <li>[12] Guangzhou Monsa Chemical Co., Ltd. (2023). <em>Material Safety Data Sheet - MONSA® SLES-28(3EO)</em>.</li>
+                    <li>[15] Union Chemicals Factory L.L.C. (n.d.). <em>Material Safety Data Sheet (MSDS) - SLES</em>.</li>
+                    <li>[8] Colonial Chemical, Inc. (n.d.). <em>Understanding Salt Curves</em>. ResearchGate.</li>
+                    <li>[23] MakingCosmetics. (n.d.). <em>Specification Sheet - Sodium lauryl sulfate</em>.</li>
+                    <li>[25] Hayata. (n.d.). <em>304 Stainless Steel 316 Stainless Steel Chemical/Substance Compatibility</em>.</li>
+                    <li>[38] Spears Manufacturing Company. (n.d.). <em>Chemical Resistance Data For Pressure Piping</em>.</li>
+                    <li>[31] Chemline. (2023). <em>Chemical Resistance Guide</em>.</li>
+                    <li>[40] Trelleborg Sealing Solutions. (2012). <em>Chemical Compatibility Guide</em>.</li>
+                    <li>[41] Hennig Gasket & Seals Inc. (n.d.). <em>Gasket Material Compatibility Chart for Chemicals</em>.</li>
+                    <li>[75] RAM Gaskets. (n.d.). <em>Chemical Compatibility & Resistance</em>.</li>
+                    <li>[32] Val-Matic. (2018). <em>Chemical Resistance Guide</em>.</li>
+                    <li>[35] NIBCO INC. (n.d.). <em>Chemtrol Chemical Resistance Guide</em>.</li>
+                    <li>[34] Georg Fischer. (n.d.). <em>Chemical Resistance Chart</em>.</li>
+                    <li>[5] Alfa Laval. (n.d.). <em>Guideline on water characteristics to avoid corrosion</em>.</li>
+                    <li>[33] Durlon. (n.d.). <em>The Ultimate Guide to PTFE Gasket Sheet Material</em>.</li>
+                    <li>[33] Durlon. (2023). <em>Chemical Resistance Chart</em>.</li>
+                    <li>[63] Silverson. (n.d.). <em>Dilution of High Active Surfactants</em>.</li>
+                    <li>[24] El-Dossoki, F. I., Gomaa, E. A., & Hamza, O. K. (2019). <em>Solvation thermodynamic parameters for sodium dodecyl sulfate (SDS) and sodium lauryl ether sulfate (SLES) surfactants in aqueous and alcoholic-aqueous solvents</em>. SN Applied Sciences, 1(8).</li>
+                    <li>[19] Elchemy. (n.d.). <em>Sodium Laureth Sulfate</em>.</li>
+                    <li>[9] Sadeghpour, A., et al. (2014). <em>Rheology of Aqueous Solutions Containing SLES, CAPB, and Microemulsion: Influence of Cosurfactant and Salt</em>. Journal of Dispersion Science and Technology, 35(1).</li>
+                    <li>[37] Plastics International. (n.d.). <em>Chemical Resistance Chart</em>.</li>
+                    <li>[22] USDA. (n.d.). <em>Sodium Lauryl Sulfate Technical Evaluation Report</em>.</li>
+                    <li>[30] Qualitest. (n.d.). <em>Environmental Stress Cracking Testing</em>.</li>
+                    <li>[29] RJ Lee Group. (n.d.). <em>Environmental Stress Cracking in Plastics</em>.</li>
+                    <li>[28] Nishimura, H. (2009). <em>Environmental Stress Cracking (ESC) of Plastics Caused by Non-Ionic Surfactants</em>. ResearchGate.</li>
+                    <li>[64] Pumpfocus. (n.d.). <em>Pump selection for viscous liquids</em>.</li>
+                    <li>[59] Clean-Logix. (n.d.). <em>Pump, AODD, 1" Center Flange, PP/PTFE, Husky, Graco</em>.</li>
+                    <li>[53] Michael Smith Engineers. (n.d.). <em>Lobe Pump Principles</em>.</li>
+                    <li>[55] Viking Pump. (n.d.). <em>4227A Series™</em>.</li>
+                    <li>[57] Moyno. (n.d.). <em>Moyno 2000 Pumps Service Manual</em>.</li>
+                    <li>[43] Emerson. (n.d.). <em>Rosemount 8705 Flanged Magnetic Flow Meter Sensors</em>.</li>
+                    <li>[46] Emerson. (n.d.). <em>Magnetic Flow Meters</em>.</li>
+                    <li>[45] Emerson. (n.d.). <em>Rosemount 8711 Wafer Magnetic Flow Meter Sensor</em>.</li>
+                    <li>[44] Emerson. (n.d.). <em>Oil & Gas Magnetic Flow Meter Liner and Electrode Selection Guide</em>.</li>
+                    <li>[49] Endress+Hauser. (n.d.). <em>80GHz Micropilot for Chemical, Oil & Gas</em>.</li>
+                    <li>[50] Endress+Hauser. (n.d.). <em>Automatic feed of defoamer in wastewater thanks to Heartbeat Technology</em>.</li>
+                    <li>[47] KROHNE. (n.d.). <em>Coriolis mass flowmeters</em>.</li>
+                    <li>[48] KROHNE. (n.d.). <em>OPTIMASS 7000</em>.</li>
+                    <li>[27] KROHNE. (n.d.). <em>OPTIMASS 7010</em>.</li>
+                    <li>[60] Graco. (n.d.). <em>Materials of Construction Guide</em>.</li>
+                    <li>[54] Viking Pump. (n.d.). <em>327A SERIES™</em>.</li>
+                    <li>[58] D.L. Thurrott, Inc. (n.d.). <em>Moyno Progressive Cavity Pumps</em>.</li>
+                    <li>[56] Pump-Trac. (n.d.). <em>Moyno Progressive Cavity Pumps</em>.</li>
+                    <li>[42] Instrumart. (n.d.). <em>Rosemount Electromagnetic Flow Meters</em>.</li>
+                    <li>[51] Endress+Hauser. (n.d.). <em>Micropilot FMR63B – 80 GHz radar sensor</em>.</li>
+                    <li>[52] Endress+Hauser. (n.d.). <em>Micropilot FMR60B</em>.</li>
+                    <li>[71] Matest. (n.d.). <em>ASTM D543</em>.</li>
+                    <li>[36] Stanford Advanced Materials. (n.d.). <em>ASTM D543: Resistance of Plastics to Chemical Reagents</em>.</li>
+                    <li>[70] Intertek. (n.d.). <em>Chemical Compatibility ASTM D543</em>.</li>
+                    <li>[67] Merit Brass. (n.d.). <em>Your Complete Guide on ASME B31.3 Process Piping</em>.</li>
+                    <li>[76] ANSI Blog. (2022). <em>ASME B31.3-2022: Process Piping, Changes</em>.</li>
+                    <li>[77] Wikipedia. (n.d.). <em>ASME BPE</em>.</li>
+                    <li>[65] Alfa Laval. (n.d.). <em>ASME BPE - Ensuring superior quality in bioprocessing equipment</em>.</li>
+                    <li>[73] ANSI Blog. (2024). <em>ASME BPE-2024: Bioprocessing Equipment</em>.</li>
+                    <li>[72] Nova Rotors. (n.d.). <em>API 676 pumps</em>.</li>
+                    <li>[26] Spinchem. (n.d.). <em>Stainless Steel (SS316L/EN2348) Chemical Compatibility Chart</em>.</li>
+                    <li>[62] Graco. (n.d.). <em>How to choose an AODD pump</em>.</li>
+                    <li>[46] Emerson. (n.d.). <em>Rosemount 8705 Flanged Magnetic Flow Meter Sensors</em>.</li>
+                    <li>[49] Endress+Hauser. (n.d.). <em>80GHz Micropilot for Chemical, Oil & Gas</em>.</li>
+                    <li>[71] ASTM International. (2021). <em>ASTM D543-21, Standard Practices for Evaluating the Resistance of Plastics to Chemical Reagents</em>.</li>
+                    <li>[68] ASME. (n.d.). <em>ASME B31.3 Process Piping</em>.</li>
+                </ul>
+            </footer>
+        </section>
+
+    </main>
+
+</body>
+</html>
